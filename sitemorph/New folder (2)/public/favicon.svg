@@ -1,0 +1,39 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fav-brand-grad" x1="8" y1="10" x2="56" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#39FF14" />
+      <stop offset="28%" stop-color="#22E55E" />
+      <stop offset="72%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#1E90FF" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050505" />
+  <path d="M8 46L22 36V48L14 56L8 46Z" fill="url(#fav-brand-grad)" fill-opacity="0.45" />
+  <path d="M56 46L42 36V48L50 56L56 46Z" fill="url(#fav-brand-grad)" fill-opacity="0.45" />
+  <path
+    d="M8 18C8 15.2 9.5 12.8 11.8 11.4L16 8.8L22 24V44C22 46.2 20.8 48.2 18.8 49.4L14 56L8 46V18Z"
+    fill="url(#fav-brand-grad)"
+    fill-opacity="0.88"
+  />
+  <path
+    d="M56 18C56 15.2 54.5 12.8 52.2 11.4L48 8.8L42 24V44C42 46.2 43.2 48.2 45.2 49.4L50 56L56 46V18Z"
+    fill="url(#fav-brand-grad)"
+    fill-opacity="0.88"
+  />
+  <path
+    d="M16 8.8L32 23.5V39.5L11.2 15.5C9.8 13.9 10.2 11.5 12 10.4L16 8.8Z"
+    fill="url(#fav-brand-grad)"
+  />
+  <path
+    d="M48 8.8L32 23.5V39.5L52.8 15.5C54.2 13.9 53.8 11.5 52 10.4L48 8.8Z"
+    fill="url(#fav-brand-grad)"
+  />
+  <path
+    d="M16 8.8L32 23.5L48 8.8"
+    stroke="#A8FF78"
+    stroke-width="1.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-opacity="0.75"
+  />
+</svg>
