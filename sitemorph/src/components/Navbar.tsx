@@ -6,6 +6,7 @@ import { SiteMorphLogo } from './SiteMorphLogo';
 
 interface NavbarProps {
   isDesignServicesPage: boolean;
+  isOurWorkPage?: boolean;
   activeSection: string;
   onNavigateSection: (sectionId: string) => void;
   onGoToDesignServices: () => void;
@@ -14,6 +15,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   isDesignServicesPage,
+  isOurWorkPage = false,
   activeSection,
   onNavigateSection,
   onGoToDesignServices,
@@ -84,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Zone 2: Desktop Navigation Links with Scroll-Spy Indicator */}
         <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-6">
           {MAIN_NAV_SECTIONS.map((item) => {
-            const isActive = !isDesignServicesPage && activeSection === item.id;
+            const isActive = !isDesignServicesPage && !isOurWorkPage && activeSection === item.id;
             return (
               <a
                 key={item.id}
@@ -109,21 +111,23 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Zone 3: CTA Buttons + Mobile Hamburger */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          {/* Design Services Button (Outline with Gradient Border, Glow & NEW badge) */}
+          {/* Design Services Button (Shared Reference Style) */}
           <button
             type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onGoToDesignServices();
             }}
-            className={`hidden sm:inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 relative ${
+            className={`hidden sm:inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold btn-brand-outline transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 relative hover:-translate-y-0.5 ${
               isDesignServicesPage
-                ? 'bg-[#00E5FF]/15 text-white border border-[#00E5FF] shadow-[0_0_20px_rgba(0,229,255,0.25)]'
-                : 'text-white border border-transparent bg-[#080D12] [background:linear-gradient(#080D12,#080D12)_padding-box,linear-gradient(95deg,#22E55E,#00E5FF,#1E90FF)_border-box] hover:shadow-[0_0_24px_rgba(0,229,255,0.28)] hover:-translate-y-0.5'
+                ? 'shadow-[0_0_28px_rgba(0,229,255,0.45),0_0_16px_rgba(57,255,20,0.3)]'
+                : ''
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#22E55E]" />
-            <span>Design Services</span>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span className="text-brand-gradient font-bold">
+              Design Services
+            </span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold tracking-wider bg-brand-gradient text-[#050505] leading-none">
               NEW
             </span>
@@ -136,9 +140,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               setMobileMenuOpen(false);
               onGetWebsiteClick();
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#050505] bg-brand-gradient hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_24px_rgba(0,229,255,0.25)] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
           >
-            <span>Get a Website</span>
+            <span className="text-brand-gradient font-bold">Get a Website</span>
             <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
           </button>
 
@@ -147,13 +151,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onGoToDesignServices}
             aria-label="Design Services"
-            className={`xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-colors duration-150 cursor-pointer ${
+            className={`xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl btn-brand-outline transition-all duration-150 cursor-pointer ${
               isDesignServicesPage
-                ? 'bg-[#00E5FF]/15 border-[#00E5FF] text-[#00E5FF] shadow-[0_0_14px_rgba(0,229,255,0.3)]'
-                : 'border-white/12 bg-white/[0.04] text-[#22E55E] hover:border-[#00E5FF]/50 shadow-[0_0_12px_rgba(34,229,94,0.15)]'
+                ? 'shadow-[0_0_24px_rgba(0,229,255,0.45),0_0_14px_rgba(57,255,20,0.28)]'
+                : ''
             }`}
           >
-            <Sparkles className="w-4 h-4 text-[#22E55E]" />
+            <Sparkles className="w-4 h-4" />
           </button>
 
           {/* Hamburger toggle button on mobile */}
@@ -163,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/12 bg-white/[0.04] text-white hover:border-[#00E5FF]/50 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl btn-brand-outline transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -183,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {MAIN_NAV_SECTIONS.map((item) => {
-                const isActive = !isDesignServicesPage && activeSection === item.id;
+                const isActive = !isDesignServicesPage && !isOurWorkPage && activeSection === item.id;
                 return (
                   <a
                     key={item.id}
@@ -212,9 +216,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileMenuOpen(false);
                   onGetWebsiteClick();
                 }}
-                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-[#050505] bg-brand-gradient shadow-[0_0_24px_rgba(0,229,255,0.28)] cursor-pointer"
+                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold btn-brand-outline cursor-pointer"
               >
-                <span>Get a Website</span>
+                <span className="text-brand-gradient font-bold">Get a Website</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </button>
             </div>

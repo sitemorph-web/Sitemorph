@@ -310,18 +310,18 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
             <button
               type="button"
               onClick={() => scrollToSection('design-order-form')}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm sm:text-base font-bold text-[#050505] bg-brand-gradient hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(0,229,255,0.28)] transition-all duration-150 whitespace-nowrap cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm sm:text-base font-bold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
             >
-              <span>Order a Design</span>
+              <span className="text-brand-gradient font-bold">Order a Design</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
 
             <button
               type="button"
               onClick={() => scrollToSection('design-packages')}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white border border-white/20 bg-white/[0.03] hover:border-[#00E5FF]/60 hover:bg-white/[0.06] hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
             >
-              <span>See Packages</span>
+              <span className="text-brand-gradient font-bold">See Packages</span>
             </button>
           </div>
         </div>
@@ -431,13 +431,11 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
                 <button
                   type="button"
                   onClick={() => handleChoosePackage(pkg.name)}
-                  className={`w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all duration-150 cursor-pointer whitespace-nowrap ${
-                    pkg.featured
-                      ? 'bg-brand-gradient text-[#050505] hover:brightness-110 shadow-[0_0_24px_rgba(0,229,255,0.25)]'
-                      : 'bg-white/[0.06] text-white border border-white/15 hover:border-[#00E5FF]/50 hover:bg-white/[0.1]'
-                  }`}
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
                 >
-                  <span>Choose {pkg.name}</span>
+                  <span className="text-brand-gradient font-bold">
+                    Choose {pkg.name}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -511,13 +509,11 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
                   <button
                     type="button"
                     onClick={() => handleChoosePackage(pkg.name)}
-                    className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                      pkg.featured
-                        ? 'bg-brand-gradient text-[#050505] shadow-[0_0_16px_rgba(0,229,255,0.3)]'
-                        : 'bg-white/[0.08] text-white border border-white/15'
-                    }`}
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold btn-brand-outline transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
                   >
-                    <span>Choose {pkg.name}</span>
+                    <span className="text-brand-gradient font-bold">
+                      Choose {pkg.name}
+                    </span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -588,10 +584,10 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setPreviewSample(sample)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gradient text-[#050505] text-xs font-bold shadow-lg cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-brand-outline text-xs font-bold cursor-pointer"
                     >
                       <Eye className="w-4 h-4" />
-                      <span>View Sample</span>
+                      <span className="text-brand-gradient font-bold">View Sample</span>
                     </button>
                   </div>
                 </div>
@@ -679,9 +675,9 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setPreviewSample(null)}
-                    className="px-4 py-2 rounded-xl border border-white/15 text-xs font-semibold text-white hover:bg-white/5 transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl text-xs font-bold btn-brand-outline transition-all cursor-pointer"
                   >
-                    Close
+                    <span className="text-brand-gradient font-bold">Close</span>
                   </button>
                   <button
                     type="button"
@@ -690,9 +686,9 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
                       setPreviewSample(null);
                       scrollToSection('design-order-form');
                     }}
-                    className="px-5 py-2 rounded-xl text-xs font-bold text-[#050505] bg-brand-gradient hover:brightness-110 transition-all cursor-pointer shadow-[0_0_16px_rgba(0,229,255,0.25)]"
+                    className="px-5 py-2 rounded-xl text-xs font-bold btn-brand-outline transition-all cursor-pointer"
                   >
-                    Order Similar Design
+                    <span className="text-brand-gradient font-bold">Order Similar Design</span>
                   </button>
                 </div>
               </div>
@@ -751,9 +747,9 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
           <button
             type="button"
             onClick={onGoToMainPlans}
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-[#050505] bg-brand-gradient hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_24px_rgba(0,229,255,0.25)] transition-all whitespace-nowrap cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold btn-brand-outline hover:-translate-y-0.5 transition-all whitespace-nowrap cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
           >
-            <span>See Website Plans</span>
+            <span className="text-brand-gradient font-bold">See Website Plans</span>
             <ArrowRight className="w-4 h-4 stroke-[2.5]" />
           </button>
         </div>
@@ -868,9 +864,9 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
                       referenceLink: '',
                     });
                   }}
-                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-white/15 text-sm font-medium text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold btn-brand-outline transition-all cursor-pointer"
                 >
-                  Submit Another Request
+                  <span className="text-brand-gradient font-bold">Submit Another Request</span>
                 </button>
               </div>
             </motion.div>
@@ -1035,10 +1031,12 @@ export const DesignServicesPage: React.FC<DesignServicesPageProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-[#050505] bg-brand-gradient hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(0,229,255,0.28)] transition-all duration-150 disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                  className="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 disabled:opacity-60 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{isSubmitting ? 'Submitting...' : 'Book My Free Consultation'}</span>
+                  <span className="text-brand-gradient font-bold">
+                    {isSubmitting ? 'Submitting...' : 'Book My Free Consultation'}
+                  </span>
                 </button>
 
                 <a

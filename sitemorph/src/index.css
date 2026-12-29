@@ -37,16 +37,66 @@
   }
 }
 
-/* Brand gradient utilities matching SiteMorph logo */
+:root {
+  --brand-gradient: linear-gradient(95deg, #39FF14 0%, #22E55E 28%, #00E5FF 72%, #1E90FF 100%);
+  --brand-btn-bg: #000000;
+}
+
+/* Brand gradient utilities matching SiteMorph logo and Our Work button */
 .text-brand-gradient {
-  background: linear-gradient(95deg, #39FF14 0%, #22E55E 28%, #00E5FF 72%, #1E90FF 100%);
+  background: var(--brand-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .bg-brand-gradient {
-  background: linear-gradient(95deg, #22E55E 0%, #00E5FF 65%, #1E90FF 100%);
+  background: var(--brand-gradient);
+}
+
+/* Shared reference button style (matches Get a Website button) */
+.btn-brand-outline {
+  color: #FFFFFF;
+  background:
+    linear-gradient(var(--brand-btn-bg), var(--brand-btn-bg)) padding-box,
+    var(--brand-gradient) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.22), 0 0 10px rgba(57, 255, 20, 0.14);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.btn-brand-outline:hover:not(:disabled) {
+  box-shadow: 0 0 28px rgba(0, 229, 255, 0.42), 0 0 16px rgba(57, 255, 20, 0.28);
+}
+
+.btn-brand-outline svg {
+  stroke: url(#brand-icon-gradient);
+}
+
+/* Seamless full-distance left-to-right marquee banner */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-ltr 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-ltr {
+    animation: none;
+  }
 }
 
 .glass-surface {
@@ -64,3 +114,44 @@
   border-color: rgba(0, 229, 255, 0.38);
   box-shadow: 0 12px 36px -12px rgba(0, 229, 255, 0.16), 0 0 24px -8px rgba(34, 229, 94, 0.14);
 }
+
+/* Animated rotating green-to-cyan gradient border for Our Work niche cards */
+@property --work-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes work-border-spin {
+  to {
+    --work-border-angle: 360deg;
+  }
+}
+
+.our-work-card-border {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--work-border-angle),
+    rgba(34, 229, 94, 0.28),
+    rgba(0, 229, 255, 0.14),
+    rgba(255, 255, 255, 0.08),
+    rgba(34, 229, 94, 0.12),
+    rgba(34, 229, 94, 0.28)
+  );
+  animation: work-border-spin 8s linear infinite;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.our-work-card-border:hover {
+  background: linear-gradient(135deg, #39FF14 0%, #22E55E 32%, #00E5FF 76%, #1E90FF 100%);
+  box-shadow: 0 18px 46px -12px rgba(0, 229, 255, 0.32), 0 0 32px -6px rgba(57, 255, 20, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .our-work-card-border {
+    animation: none;
+  }
+}
+

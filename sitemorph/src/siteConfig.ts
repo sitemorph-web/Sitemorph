@@ -29,8 +29,8 @@ export const CONTACT_DETAILS = {
   secondaryPhoneTel: '+919717818296',
   secondaryWhatsappNumber: '919717818296',
   email: 'sitemorph.web@gmail.com',
-  instagramHandle: '@sitemorph_web',
-  instagramUrl: 'https://instagram.com/sitemorph_web',
+  instagramHandle: '@sitemorph.in',
+  instagramUrl: 'https://instagram.com/sitemorph.in',
   whatsappPrefilledMessage:
     "Hi SiteMorph! I'm interested in getting a custom website built for my business. Can we discuss details?",
   whatsappDesignMessage:
@@ -757,3 +757,85 @@ export const DESIGN_PACKAGE_OPTIONS = [
   'Complete Brand Kit',
   'Not sure',
 ] as const;
+
+// ----------------------------------------------------------------------------
+// 11. OUR WORK PAGE — NICHE WEBSITE DEMOS (ADD NEW NICHES TO THIS LIST)
+// ----------------------------------------------------------------------------
+export type OurWorkIconName = 'dumbbell' | 'heartPulse' | 'building' | 'scissors' | 'coffee';
+export type OurWorkVisualType = 'gym' | 'clinic' | 'hostel' | 'salon' | 'cafe';
+
+export interface OurWorkDemo {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  url: string;
+  visualType: OurWorkVisualType;
+  iconName: OurWorkIconName;
+  accentHex: string;
+  buttonLabel: string;
+}
+
+export const OUR_WORK_DEMOS: OurWorkDemo[] = [
+  {
+    id: 'gym',
+    title: 'Gym Website',
+    category: 'Fitness & Training',
+    description:
+      'High-energy fitness club experience built for memberships, class schedules, and trainer spotlights.',
+    url: 'https://ironvolt-gym.netlify.app',
+    visualType: 'gym',
+    iconName: 'dumbbell',
+    accentHex: '#39FF14',
+    buttonLabel: 'Open Live Demo',
+  },
+  {
+    id: 'clinic',
+    title: 'Clinic Website',
+    category: 'Healthcare & Appointments',
+    description:
+      'Trust-focused medical clinic layout featuring specialist profiles, treatments, and instant appointment booking.',
+    url: 'https://carenest-clinic-web.netlify.app',
+    visualType: 'clinic',
+    iconName: 'heartPulse',
+    accentHex: '#00E5FF',
+    buttonLabel: 'Open Live Demo',
+  },
+  {
+    id: 'hostel-pg',
+    title: 'Hostel & PG Website',
+    category: 'Coliving & Stays',
+    description:
+      'Clean accommodation showcase with room tiers, included amenities, location highlights, and visit booking.',
+    url: 'https://nestora-livings.netlify.app',
+    visualType: 'hostel',
+    iconName: 'building',
+    accentHex: '#22E55E',
+    buttonLabel: 'Open Live Demo',
+  },
+  {
+    id: 'salon',
+    title: 'Salon Website',
+    category: 'Beauty & Grooming',
+    description:
+      'Refined beauty studio website designed around signature services, lookbooks, and effortless slot booking.',
+    url: 'https://veloura-salon-web.netlify.app',
+    visualType: 'salon',
+    iconName: 'scissors',
+    accentHex: '#FB7185',
+    buttonLabel: 'Open Live Demo',
+  },
+  {
+    id: 'cafe',
+    title: 'Cafe Website',
+    category: 'Dining & Roastery',
+    description:
+      'Warm hospitality storefront highlighting curated menus, chef specials, ambience, and table reservations.',
+    url: 'https://the-potbelly.netlify.app',
+    visualType: 'cafe',
+    iconName: 'coffee',
+    accentHex: '#F59E0B',
+    buttonLabel: 'Open Live Demo',
+  },
+];
+

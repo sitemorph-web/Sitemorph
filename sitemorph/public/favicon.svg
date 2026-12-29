@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sm-fav-grad" x1="10" y1="30" x2="54" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#39FF14" />
+      <stop offset="28%" stop-color="#22E55E" />
+      <stop offset="72%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#1E90FF" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050505" />
+  <!-- Left straight leg -->
+  <path
+    d="M10 15C10 12.239 12.239 10 15 10H21V50C21 51.657 19.657 53 18 53H13C11.343 53 10 51.657 10 50V15Z"
+    fill="url(#sm-fav-grad)"
+  />
+  <!-- Right straight leg -->
+  <path
+    d="M54 15C54 12.239 51.761 10 49 10H43V50C43 51.657 44.343 53 46 53H51C52.657 53 54 51.657 54 50V15Z"
+    fill="url(#sm-fav-grad)"
+  />
+  <!-- Left & right V fold -->
+  <path
+    d="M15 10L32 27V40L11.8 18.2C10.2 16.5 10 13.7 11.7 11.8C12.6 10.6 13.8 10 15 10Z"
+    fill="url(#sm-fav-grad)"
+  />
+  <path
+    d="M49 10L32 27V40L52.2 18.2C53.8 16.5 54 13.7 52.3 11.8C51.4 10.6 50.2 10 49 10Z"
+    fill="url(#sm-fav-grad)"
+  />
+  <!-- Subtle fold sheen -->
+  <path
+    d="M15 10L32 27L49 10"
+    stroke="#FFFFFF"
+    stroke-width="1.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-opacity="0.35"
+  />
+</svg>

@@ -233,7 +233,7 @@ export const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) =>
                 transition={{ duration: 0.35, delay: 0.1 }}
                 className="text-[10px] sm:text-xs font-semibold tracking-[0.24em] text-white/60 uppercase"
               >
-                SITEMORPH · DESIGN. DEVELOPMENT. DIGITAL EXPERIENCE.
+                <span className="text-brand-gradient font-bold">SITEMORPH</span> · DESIGN. DEVELOPMENT. DIGITAL EXPERIENCE.
               </motion.p>
             )}
           </div>
@@ -255,48 +255,41 @@ const LeftHalfSvg: React.FC = () => (
     className="w-full h-full drop-shadow-[0_0_16px_rgba(0,229,255,0.4)]"
   >
     <defs>
-      <linearGradient id="intro-l-main" x1="20" y1="20" x2="70" y2="120" gradientUnits="userSpaceOnUse">
+      <linearGradient id="intro-shared-grad-l" x1="20" y1="64" x2="120" y2="74" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stopColor="#39FF14" />
-        <stop offset="50%" stopColor="#00E5FF" />
+        <stop offset="28%" stopColor="#22E55E" />
+        <stop offset="72%" stopColor="#00E5FF" />
         <stop offset="100%" stopColor="#1E90FF" />
-      </linearGradient>
-      <linearGradient id="intro-l-fold" x1="38" y1="16" x2="70" y2="76" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#7CFF3B" />
-        <stop offset="55%" stopColor="#22E55E" />
-        <stop offset="100%" stopColor="#00C8FF" />
-      </linearGradient>
-      <linearGradient id="intro-l-curl" x1="18" y1="80" x2="55" y2="125" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#052033" />
-        <stop offset="50%" stopColor="#0B75E6" />
-        <stop offset="100%" stopColor="#00E5FF" />
       </linearGradient>
     </defs>
 
-    {/* Left lower curl loop */}
+    {/* Left straight vertical ribbon leg */}
     <path
-      d="M20 98C20 114 32 126 48 126C58 126 66 118 68 106L68 84L54 94C44 102 34 104 26 98L20 98Z"
-      fill="url(#intro-l-curl)"
+      d="M20 30C20 24.477 24.477 20 30 20H44V112C44 115.314 41.314 118 38 118H26C22.686 118 20 115.314 20 112V30Z"
+      fill="url(#intro-shared-grad-l)"
     />
 
-    {/* Left vertical ribbon column */}
-    <path
-      d="M20 38C20 28 28 20 38 20L44 20L54 48L54 96C54 104 48 110 40 110L28 110C22 106 20 96 20 86L20 38Z"
-      fill="url(#intro-l-main)"
-    />
+    {/* Subtle fold crease shadow on left leg */}
+    <path d="M20 46L44 69V81L20 58V46Z" fill="#000000" fillOpacity="0.18" />
 
-    {/* Left center fold angling to center dip */}
+    {/* Left center fold angling cleanly to center dip */}
     <path
-      d="M44 20L70 54V86L38 46C34 40 36 30 42 22L44 20Z"
-      fill="url(#intro-l-fold)"
+      d="M30 20L70 56V86L24 38C20.5 34.2 20 28.5 23.5 24C25.2 21.5 27.5 20 30 20Z"
+      fill="url(#intro-shared-grad-l)"
+    />
+    <path
+      d="M30 20L70 56V86L24 38C20.5 34.2 20 28.5 23.5 24C25.2 21.5 27.5 20 30 20Z"
+      fill="#FFFFFF"
+      fillOpacity="0.12"
     />
 
     {/* Specular edge sheen */}
     <path
-      d="M42 21L70 54"
-      stroke="#A8FF78"
+      d="M30 20L70 56"
+      stroke="#FFFFFF"
       strokeWidth="2"
       strokeLinecap="round"
-      strokeOpacity="0.85"
+      strokeOpacity="0.5"
     />
   </svg>
 );
@@ -309,48 +302,41 @@ const RightHalfSvg: React.FC = () => (
     className="w-full h-full drop-shadow-[0_0_16px_rgba(34,229,94,0.4)]"
   >
     <defs>
-      <linearGradient id="intro-r-main" x1="120" y1="20" x2="70" y2="120" gradientUnits="userSpaceOnUse">
+      <linearGradient id="intro-shared-grad-r" x1="20" y1="64" x2="120" y2="74" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stopColor="#39FF14" />
-        <stop offset="50%" stopColor="#00E5FF" />
+        <stop offset="28%" stopColor="#22E55E" />
+        <stop offset="72%" stopColor="#00E5FF" />
         <stop offset="100%" stopColor="#1E90FF" />
-      </linearGradient>
-      <linearGradient id="intro-r-fold" x1="102" y1="16" x2="70" y2="76" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#5CFF26" />
-        <stop offset="50%" stopColor="#00E5FF" />
-        <stop offset="100%" stopColor="#0B75E6" />
-      </linearGradient>
-      <linearGradient id="intro-r-curl" x1="122" y1="80" x2="85" y2="125" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#052033" />
-        <stop offset="50%" stopColor="#0B75E6" />
-        <stop offset="100%" stopColor="#00E5FF" />
       </linearGradient>
     </defs>
 
-    {/* Right lower curl loop */}
+    {/* Right straight vertical ribbon leg */}
     <path
-      d="M120 98C120 114 108 126 92 126C82 126 74 118 72 106L72 84L86 94C96 102 106 104 114 98L120 98Z"
-      fill="url(#intro-r-curl)"
+      d="M120 30C120 24.477 115.523 20 110 20H96V112C96 115.314 98.686 118 102 118H114C117.314 118 120 115.314 120 112V30Z"
+      fill="url(#intro-shared-grad-r)"
     />
 
-    {/* Right vertical ribbon column */}
-    <path
-      d="M120 38C120 28 112 20 102 20L96 20L86 48L86 96C86 104 92 110 100 110L112 110C118 106 120 96 120 86L120 38Z"
-      fill="url(#intro-r-main)"
-    />
+    {/* Subtle fold crease shadow on right leg */}
+    <path d="M120 46L96 69V81L120 58V46Z" fill="#000000" fillOpacity="0.18" />
 
-    {/* Right center fold angling to center dip */}
+    {/* Right center fold angling cleanly to center dip */}
     <path
-      d="M96 20L70 54V86L102 46C106 40 104 30 98 22L96 20Z"
-      fill="url(#intro-r-fold)"
+      d="M110 20L70 56V86L116 38C119.5 34.2 120 28.5 116.5 24C114.8 21.5 112.5 20 110 20Z"
+      fill="url(#intro-shared-grad-r)"
+    />
+    <path
+      d="M110 20L70 56V86L116 38C119.5 34.2 120 28.5 116.5 24C114.8 21.5 112.5 20 110 20Z"
+      fill="#000000"
+      fillOpacity="0.08"
     />
 
     {/* Specular edge sheen */}
     <path
-      d="M98 21L70 54"
-      stroke="#A8FF78"
+      d="M110 20L70 56"
+      stroke="#FFFFFF"
       strokeWidth="2"
       strokeLinecap="round"
-      strokeOpacity="0.85"
+      strokeOpacity="0.5"
     />
   </svg>
 );

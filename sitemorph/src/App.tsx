@@ -12,7 +12,7 @@
  * ============================================================================
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { PlanName } from './siteConfig';
 import { Navbar } from './components/Navbar';
@@ -30,10 +30,11 @@ import {
   PlansSection,
 } from './components/ConversionSections';
 import { DesignServicesPage } from './components/DesignServicesPage';
+import { OurWorkPage } from './components/OurWorkPage';
 
-type AppRoute = 'main' | 'design-services';
+type AppRoute = 'main' | 'design-services' | 'our-work';
 
-const SEO_CONFIG = {
+const SEO_CONFIG: Record<AppRoute, { title: string; description: string }> = {
   main: {
     title: 'SiteMorph – Custom Business Websites That Define Brands',
     description:
@@ -44,36 +45,45 @@ const SEO_CONFIG = {
     description:
       'Professional logo design, high-CTR YouTube thumbnails, social media post graphics, and ad designs by SiteMorph. Build a brand look that gets noticed.',
   },
+  'our-work': {
+    title: 'Our Work – Live Website Demos | SiteMorph',
+    description:
+      'Explore live demo websites built by SiteMorph for gyms, clinics, hostels & PGs, salons, and cafes.',
+  },
 };
 
-function getInitialRoute(): AppRoute {
+function resolveRouteFromLocation(): AppRoute | null {
   if (typeof window === 'undefined') return 'main';
+  const pathname = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
 
-  // 1. Check user's current session state:
-  // If user was on the Home page, always stay on Home!
-  const savedSession = sessionStorage.getItem('sitemorph_active_route');
-  if (savedSession === 'main') {
-    if (window.location.pathname.includes('design-services') || window.location.hash.includes('design-services')) {
-      try {
-        window.history.replaceState(null, '', '/');
-      } catch {
-        // ignore
-      }
-    }
-    return 'main';
+  // Always prioritize real URL paths so direct visits & refreshes work reliably
+  if (pathname === '/our-work' || pathname.startsWith('/our-work/')) {
+    return 'our-work';
   }
-
-  if (savedSession === 'design-services') {
+  if (pathname === '/design-services' || pathname.startsWith('/design-services/')) {
     return 'design-services';
   }
 
-  // 2. Check hash
-  const hash = window.location.hash.toLowerCase();
+  // Fallback for hash routes
+  if (hash.includes('our-work')) {
+    return 'our-work';
+  }
   if (hash.includes('design-services')) {
     return 'design-services';
   }
 
-  // 3. Fresh visit: default to main home page
+  return null;
+}
+
+function getInitialRoute(): AppRoute {
+  if (typeof window === 'undefined') return 'main';
+
+  const fromUrl = resolveRouteFromLocation();
+  if (fromUrl) {
+    return fromUrl;
+  }
+
   return 'main';
 }
 
@@ -83,6 +93,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedPlan, setSelectedPlan] = useState<string>('Business');
   const [selectedWebsiteType, setSelectedWebsiteType] = useState<string>('Business');
+  const pendingSectionRef = useRef<string | null>(null);
 
   // Intro Animation State: plays once per browser session
   const [showIntro, setShowIntro] = useState(() => !hasSeenIntro());
@@ -93,17 +104,12 @@ export default function App() {
     setIntroEnded(true);
   }, []);
 
-  // Handle URL changes & popstate
+  // Handle URL changes, browser back/forward & popstate
   useEffect(() => {
     const handleUrlChange = () => {
-      const hash = window.location.hash.toLowerCase();
-      if (hash.includes('design-services')) {
-        sessionStorage.setItem('sitemorph_active_route', 'design-services');
-        setCurrentRoute('design-services');
-      } else {
-        sessionStorage.setItem('sitemorph_active_route', 'main');
-        setCurrentRoute('main');
-      }
+      const nextRoute = resolveRouteFromLocation() || 'main';
+      sessionStorage.setItem('sitemorph_active_route', nextRoute);
+      setCurrentRoute(nextRoute);
     };
 
     window.addEventListener('popstate', handleUrlChange);
@@ -124,19 +130,12 @@ export default function App() {
     }
   }, [currentRoute]);
 
-  // Scroll to top whenever route switches smoothly
+  // Keep session route in sync and scroll to top on route switches (unless targeting a section)
   useEffect(() => {
     sessionStorage.setItem('sitemorph_active_route', currentRoute);
-    if (currentRoute === 'main') {
-      if (window.location.hash.includes('design-services') || window.location.pathname.includes('design-services')) {
-        try {
-          window.history.replaceState(null, '', '/');
-        } catch {
-          // ignore
-        }
-      }
+    if (!pendingSectionRef.current) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentRoute]);
 
   // Scroll Spy for Single Page Main Site (Order: Home, What You Get, About, Plans, Contact)
@@ -180,49 +179,57 @@ export default function App() {
     [prefersReducedMotion]
   );
 
+  const pushUrl = useCallback((path: string) => {
+    try {
+      if (window.location.pathname !== path || window.location.hash) {
+        window.history.pushState(null, '', path);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
   const navigateToSection = useCallback(
     (sectionId: string) => {
       if (sectionId === 'home') {
+        pendingSectionRef.current = null;
         sessionStorage.setItem('sitemorph_active_route', 'main');
         if (currentRoute !== 'main') {
-          window.location.hash = '';
-          try {
-            window.history.replaceState(null, '', '/');
-          } catch {
-            // ignore
-          }
+          pushUrl('/');
           setCurrentRoute('main');
+        } else if (window.location.hash) {
+          pushUrl('/');
         }
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         return;
       }
 
       if (currentRoute !== 'main') {
+        pendingSectionRef.current = sectionId;
         sessionStorage.setItem('sitemorph_active_route', 'main');
-        window.location.hash = '';
-        try {
-          window.history.replaceState(null, '', '/');
-        } catch {
-          // ignore
-        }
+        pushUrl('/');
         setCurrentRoute('main');
+        // Fallback timer in case reduced-motion skips animation callback
         setTimeout(() => {
-          scrollToElement(sectionId);
-        }, 100);
+          if (pendingSectionRef.current === sectionId) {
+            scrollToElement(sectionId);
+            pendingSectionRef.current = null;
+          }
+        }, 280);
       } else {
         scrollToElement(sectionId);
       }
     },
-    [currentRoute, prefersReducedMotion, scrollToElement]
+    [currentRoute, prefersReducedMotion, pushUrl, scrollToElement]
   );
 
   const handleGoToDesignServices = useCallback(() => {
+    pendingSectionRef.current = null;
     sessionStorage.setItem('sitemorph_active_route', 'design-services');
-    window.location.hash = '#/design-services';
+    pushUrl('/design-services');
     if (currentRoute !== 'design-services') {
       setCurrentRoute('design-services');
     }
-    // Immediately reset to top hero section
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     const hero = document.getElementById('design-services-hero');
     if (hero) {
@@ -233,19 +240,28 @@ export default function App() {
       const h = document.getElementById('design-services-hero');
       if (h) h.scrollIntoView({ behavior: 'auto', block: 'start' });
     }, 40);
-  }, [currentRoute]);
+  }, [currentRoute, pushUrl]);
+
+  const handleGoToOurWork = useCallback(() => {
+    pendingSectionRef.current = null;
+    sessionStorage.setItem('sitemorph_active_route', 'our-work');
+    pushUrl('/our-work');
+    if (currentRoute !== 'our-work') {
+      setCurrentRoute('our-work');
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 40);
+  }, [currentRoute, pushUrl]);
 
   const handleBackToHome = useCallback(() => {
+    pendingSectionRef.current = null;
     sessionStorage.setItem('sitemorph_active_route', 'main');
-    window.location.hash = '';
-    try {
-      window.history.replaceState(null, '', '/');
-    } catch {
-      // ignore
-    }
+    pushUrl('/');
     setCurrentRoute('main');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [pushUrl]);
 
   const handleGetWebsiteClick = useCallback(() => {
     navigateToSection('enquiry-form');
@@ -273,12 +289,25 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#050505] text-[#A0A0A0] relative overflow-x-clip">
+      {/* Shared SVG gradient for arrow/icon strokes inside .btn-brand-outline buttons */}
+      <svg aria-hidden="true" width="0" height="0" className="absolute pointer-events-none">
+        <defs>
+          <linearGradient id="brand-icon-gradient" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#39FF14" />
+            <stop offset="28%" stopColor="#22E55E" />
+            <stop offset="72%" stopColor="#00E5FF" />
+            <stop offset="100%" stopColor="#1E90FF" />
+          </linearGradient>
+        </defs>
+      </svg>
+
       {/* 2.1s Intro Animation Overlay (plays once per session) */}
       {showIntro && <IntroAnimation onComplete={handleIntroComplete} />}
 
       {/* Universal Sticky Navbar */}
       <Navbar
         isDesignServicesPage={currentRoute === 'design-services'}
+        isOurWorkPage={currentRoute === 'our-work'}
         activeSection={activeSection}
         onNavigateSection={navigateToSection}
         onGoToDesignServices={handleGoToDesignServices}
@@ -294,11 +323,19 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0 }}
               transition={{ duration: 0.18 }}
+              onAnimationComplete={() => {
+                if (pendingSectionRef.current) {
+                  const target = pendingSectionRef.current;
+                  pendingSectionRef.current = null;
+                  scrollToElement(target);
+                }
+              }}
             >
               {/* 1. Home (Hero + Chips + Counters + Tagline Strip) */}
               <HeroSection
                 onGetWebsiteClick={handleGetWebsiteClick}
                 onSeePlansClick={handleSeePlansClick}
+                onOurWorkClick={handleGoToOurWork}
                 introEnded={introEnded}
               />
 
@@ -322,6 +359,22 @@ export default function App() {
               {/* 6. Contact */}
               <ContactSection />
             </motion.div>
+          ) : currentRoute === 'our-work' ? (
+            <motion.div
+              key="our-work-page"
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onAnimationComplete={() => {
+                window.scrollTo(0, 0);
+              }}
+            >
+              <OurWorkPage
+                onBackToHome={handleBackToHome}
+                onGetWebsiteClick={handleGetWebsiteClick}
+              />
+            </motion.div>
           ) : (
             <motion.div
               key="design-services-page"
@@ -338,15 +391,7 @@ export default function App() {
               <DesignServicesPage
                 onBackToHome={handleBackToHome}
                 onGoToMainPlans={() => {
-                  sessionStorage.setItem('sitemorph_active_route', 'main');
-                  window.location.hash = '';
-                  try {
-                    window.history.replaceState(null, '', '/');
-                  } catch {
-                    // ignore
-                  }
-                  setCurrentRoute('main');
-                  setTimeout(() => scrollToElement('plans'), 80);
+                  navigateToSection('plans');
                 }}
               />
             </motion.div>

@@ -177,13 +177,11 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onSelectPlan }) => {
                 <button
                   type="button"
                   onClick={() => onSelectPlan(plan.name)}
-                  className={`w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all duration-150 cursor-pointer whitespace-nowrap ${
-                    plan.featured
-                      ? 'bg-brand-gradient text-[#050505] hover:brightness-110 shadow-[0_0_24px_rgba(0,229,255,0.25)]'
-                      : 'bg-white/[0.06] text-white border border-white/15 hover:border-[#00E5FF]/50 hover:bg-white/[0.1]'
-                  }`}
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
                 >
-                  <span>Choose {plan.name}</span>
+                  <span className="text-brand-gradient font-bold">
+                    Choose {plan.name}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -270,13 +268,11 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onSelectPlan }) => {
                   <button
                     type="button"
                     onClick={() => onSelectPlan(plan.name)}
-                    className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      plan.featured
-                        ? 'bg-brand-gradient text-[#050505] shadow-[0_0_16px_rgba(0,229,255,0.3)]'
-                        : 'bg-white/[0.08] text-white border border-white/15'
-                    }`}
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold btn-brand-outline transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
                   >
-                    <span>Choose {plan.name}</span>
+                    <span className="text-brand-gradient font-bold">
+                      Choose {plan.name}
+                    </span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -492,9 +488,9 @@ export const EnquiryFormSection: React.FC<EnquiryFormSectionProps> = ({
                       preferredCallTime: '',
                     });
                   }}
-                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-white/15 text-sm font-medium text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold btn-brand-outline transition-all cursor-pointer"
                 >
-                  Submit Another Enquiry
+                  <span className="text-brand-gradient font-bold">Submit Another Enquiry</span>
                 </button>
               </div>
             </motion.div>
@@ -674,10 +670,10 @@ export const EnquiryFormSection: React.FC<EnquiryFormSectionProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-[#050505] bg-brand-gradient hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(0,229,255,0.28)] transition-all duration-150 disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                  className="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 disabled:opacity-60 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
                 >
                   <Send className="w-4 h-4" />
-                  <span>
+                  <span className="text-brand-gradient font-bold">
                     {isSubmitting ? 'Submitting...' : 'Book My Free Consultation'}
                   </span>
                 </button>

@@ -38,12 +38,14 @@ import { HeroRibbonVisual } from './HeroRibbonVisual';
 interface HeroSectionProps {
   onGetWebsiteClick: () => void;
   onSeePlansClick: () => void;
+  onOurWorkClick: () => void;
   introEnded?: boolean;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onGetWebsiteClick,
   onSeePlansClick,
+  onOurWorkClick,
   introEnded = true,
 }) => {
   const prefersReducedMotion = useReducedMotion();
@@ -137,23 +139,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={introEnded ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
               transition={{ duration: 0.4, delay: 0.45 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
+              className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-3 pt-1"
             >
               <button
                 type="button"
                 onClick={onGetWebsiteClick}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm sm:text-base font-bold text-[#050505] bg-brand-gradient hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(0,229,255,0.3)] transition-all duration-150 whitespace-nowrap cursor-pointer"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl text-sm sm:text-[15px] font-bold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
               >
-                <span>Get Your Website</span>
+                <span className="text-brand-gradient font-bold">Get Your Website</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
               </button>
 
               <button
                 type="button"
                 onClick={onSeePlansClick}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white border border-white/20 bg-white/[0.03] hover:border-[#00E5FF]/60 hover:bg-white/[0.06] hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap cursor-pointer"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm sm:text-[15px] font-semibold btn-brand-outline hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
               >
-                <span>See Plans</span>
+                <span className="text-brand-gradient font-bold">See Plans</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOurWorkClick}
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm sm:text-[15px] font-semibold btn-brand-outline hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+              >
+                <span className="text-brand-gradient font-bold">Our Work</span>
               </button>
             </motion.div>
 
@@ -375,15 +385,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     onClick={() => handleChipClick(index)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
                       isActive
-                        ? 'bg-white text-[#050505] shadow-[0_0_16px_rgba(255,255,255,0.35)] scale-105'
-                        : 'bg-white/[0.04] text-[#A0A0A0] hover:text-white hover:bg-white/[0.08] border border-white/10'
+                        ? 'btn-brand-outline scale-105'
+                        : 'bg-[#000000] text-[#A0A0A0] hover:text-white border border-white/15 hover:border-[#00E5FF]/50'
                     }`}
                   >
                     <span
                       className="w-2 h-2 rounded-full"
                       style={{ backgroundColor: site.accentHex }}
                     />
-                    <span>{site.label}</span>
+                    <span className={isActive ? 'text-brand-gradient font-bold' : ''}>
+                      {site.label}
+                    </span>
                   </button>
                 );
               })}
@@ -413,40 +425,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           ))}
         </div>
 
-        {/* Moving Tagline Strip (Moving Left to Right at normal speed) */}
+        {/* Moving Tagline Strip (Seamless full-distance left-to-right marquee at normal speed) */}
         <div className="mt-10 pt-6 border-t border-white/10 overflow-hidden relative select-none">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#050505] to-transparent z-10"
+            className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[#050505] to-transparent z-10"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#050505] to-transparent z-10"
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[#050505] to-transparent z-10"
           />
 
-          <motion.div
-            animate={prefersReducedMotion ? undefined : { x: ['-50%', '0%'] }}
-            transition={{
-              duration: 9,
-              repeat: Infinity,
-              ease: 'linear',
-            }}
-            className="flex items-center gap-10 sm:gap-14 whitespace-nowrap will-change-transform py-1.5"
-          >
-            {Array.from({ length: 8 }).map((_, i) => (
+          <div className="marquee-track-ltr py-1.5">
+            {[0, 1].map((trackIdx) => (
               <div
-                key={i}
-                className="flex items-center gap-6 sm:gap-8 text-xs sm:text-sm font-extrabold tracking-[0.24em] text-white/80 shrink-0"
+                key={trackIdx}
+                aria-hidden={trackIdx === 1}
+                className="flex items-center gap-10 sm:gap-14 pr-10 sm:pr-14 shrink-0 whitespace-nowrap"
               >
-                <span className="text-white hover:text-[#39FF14] transition-colors">PROFESSIONAL</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#39FF14] shadow-[0_0_8px_#39FF14]" />
-                <span className="text-brand-gradient">RELIABLE</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]" />
-                <span className="text-white hover:text-[#00E5FF] transition-colors">RESULT DRIVEN</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1E90FF] shadow-[0_0_8px_#1E90FF]" />
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-6 sm:gap-8 text-xs sm:text-sm font-extrabold tracking-[0.24em] text-white/85 shrink-0"
+                  >
+                    <span className="text-white hover:text-[#39FF14] transition-colors">PROFESSIONAL</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#39FF14] shadow-[0_0_8px_#39FF14]" />
+                    <span className="text-brand-gradient">RELIABLE</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]" />
+                    <span className="text-white hover:text-[#00E5FF] transition-colors">RESULT DRIVEN</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1E90FF] shadow-[0_0_8px_#1E90FF]" />
+                  </div>
+                ))}
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -686,12 +698,12 @@ export const WhatYouGetSection: React.FC<WhatYouGetSectionProps> = ({
               key={type}
               type="button"
               onClick={() => onSelectWebsiteType(type)}
-              className={`px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-semibold bg-white/[0.04] border border-white/12 text-white/90 hover:text-white hover:border-[#00E5FF]/60 hover:bg-white/[0.08] transition-all cursor-pointer group flex items-center justify-between sm:justify-start gap-1.5 ${
+              className={`px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-semibold btn-brand-outline transition-all cursor-pointer group flex items-center justify-between sm:justify-start gap-1.5 hover:-translate-y-0.5 ${
                 idx === WE_BUILD_TYPES.length - 1 ? 'col-span-2 sm:col-auto' : ''
               }`}
             >
-              <span className="truncate">{type}</span>
-              <ArrowRight className="w-3 h-3 text-[#22E55E] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+              <span className="truncate text-brand-gradient font-bold">{type}</span>
+              <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 shrink-0" />
             </button>
           ))}
         </div>
